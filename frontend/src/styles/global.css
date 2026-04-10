@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #1d9e75;
+    --bg-surface: #f8fafc;
+    --text-heading: #111827;
+    --text-body: #374151;
+    --text-muted: #6b7280;
+    --border-subtle: #e5e7eb;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 antialiased;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text-body);
+    line-height: 1.55;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(29, 158, 117, 0.12), transparent 35%),
+      radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.1), transparent 34%),
+      linear-gradient(165deg, #f8fafc 0%, #eff6ff 52%, #f0fdf4 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-heading);
+    line-height: 1.2;
+  }
+
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    @apply touch-manipulation;
+  }
+
+  @media (max-width: 420px) {
+    html {
+      font-size: 15px;
+    }
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen w-full px-4 py-4 md:px-6;
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+
+  .shell-inner {
+    @apply w-full px-4 md:px-6;
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+
+  .glass {
+    @apply rounded-2xl border bg-white/70 shadow-md backdrop-blur-lg;
+    border-color: var(--border-subtle);
+  }
+
+  .glass-strong {
+    @apply rounded-2xl border bg-white/80 shadow-md backdrop-blur-lg;
+    border-color: var(--border-subtle);
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2 font-semibold text-white shadow-sm transition duration-200 ease-in-out active:scale-95;
+    border-color: #188864;
+    background: linear-gradient(135deg, #1d9e75 0%, #169777 50%, #0f766e 100%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(29, 158, 117, 0.22);
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-4 py-2 font-medium text-slate-700 shadow-sm transition duration-200 ease-in-out active:scale-95;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white;
+    transform: translateY(-1px);
+  }
+
+  .input-glass {
+    @apply min-h-11 w-full rounded-xl border border-slate-300 bg-white/90 px-3 py-2 text-slate-800 outline-none ring-0 transition duration-200;
+  }
+
+  .input-glass:focus {
+    border-color: #1d9e75;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(29, 158, 117, 0.14);
+  }
+
+  .pill {
+    @apply inline-flex min-h-8 items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold text-slate-700;
+  }
+
+  .card-hover {
+    @apply transition duration-200 ease-in-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .offline-banner {
+    @apply sticky top-0 z-70 flex items-center justify-between gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700;
+  }
+
+  .status-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full;
+  }
+
+  .status-offline {
+    @apply bg-rose-500;
+    animation: offlineShake 1.2s ease-in-out infinite;
+  }
+
+  .status-syncing {
+    @apply bg-amber-500;
+  }
+
+  .status-synced {
+    @apply bg-emerald-500;
+    animation: syncedFade 0.45s ease-in;
+  }
+
+  .voice-pulse {
+    animation: voicePulse 1.5s ease-in-out infinite;
+  }
+
+  .voice-ring {
+    animation: voiceRing 1.4s ease-out infinite;
+  }
+
+  .ripple-press {
+    @apply transition duration-200 ease-in-out active:scale-95;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-slate-200/80;
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: shimmer 1.3s linear infinite;
+  }
+}
+
+@keyframes offlineShake {
+  0%,
+  100% { transform: translateX(0); }
+  25% { transform: translateX(1px); }
+  50% { transform: translateX(-1px); }
+  75% { transform: translateX(1px); }
+}
+
+@keyframes syncedFade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes voicePulse {
+  0%,
+  100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes voiceRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 158, 117, 0.25);
+  }
+  80% {
+    box-shadow: 0 0 0 14px rgba(29, 158, 117, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 158, 117, 0);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
