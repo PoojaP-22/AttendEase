@@ -1,0 +1,29 @@
+{
+  "name": "attendease",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "npm --prefix backend run start",
+    "build": "npm --prefix frontend run build",
+    "test": "echo \"No root tests configured\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PoojaP-22/AttendEase.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PoojaP-22/AttendEase/issues"
+  },
+  "homepage": "https://github.com/PoojaP-22/AttendEase#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
